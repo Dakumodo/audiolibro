@@ -1,0 +1,40 @@
+[project]
+name = "audiolibro"
+version = "0.1.0"
+description = "Lector local de audiolibros: EPUB/PDF con voces neuronales de Edge"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.12",
+    "edge-tts>=7.0",
+    "pymupdf>=1.25",
+    "ebooklib>=0.18",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.3",
+    "imageio-ffmpeg>=0.5",
+    "mutagen>=1.47",
+    "pydantic>=2.9",
+    "pywebview>=5.3",
+]
+
+[project.scripts]
+audiolibro = "audiolibro.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-asyncio>=0.24", "httpx>=0.27"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/audiolibro"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
+markers = ["network: tests que requieren acceso a internet (servicio de voz)"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
